@@ -116,6 +116,59 @@ export const MENU_DATA_BY_LANG: Record<Language, MenuItem[]> = {
       category: 'dessert'
     }
   ],
+  es: [
+    {
+      id: 'p1',
+      name: 'Margherita Clásica',
+      description: 'Tomate San Marzano, mozzarella de búfala, albahaca fresca y aceite de oliva virgen extra.',
+      price: '14.00',
+      category: 'pizza',
+      tags: ['Vegetariano', 'Popular']
+    },
+    {
+      id: 'p2',
+      name: 'Diavola',
+      description: 'Salsa de tomate, mozzarella, salami picante y copos de guindilla.',
+      price: '16.50',
+      category: 'pizza'
+    },
+    {
+      id: 'p3',
+      name: 'Tartufata',
+      description: 'Base blanca, mozzarella, crema de trufa, boletus porcini y perejil fresco.',
+      price: '19.00',
+      category: 'pizza',
+      tags: ['Especialidad del Chef']
+    },
+    {
+      id: 'pa1',
+      name: 'Linguine allo Scoglio',
+      description: 'Linguine frescos con mejillones, almejas, gambas y tomates cherry.',
+      price: '22.00',
+      category: 'pasta'
+    },
+    {
+      id: 'pa2',
+      name: 'Pappardelle al Jabalí',
+      description: 'Pappardelle hechos a mano con ragú de jabalí cocinado a fuego lento.',
+      price: '20.00',
+      category: 'pasta'
+    },
+    {
+      id: 'm1',
+      name: 'Tagliata de Ternera',
+      description: 'Chuletón de ternera a la parrilla trinchado, servido con rúcula, lascas de parmesano y reducción de balsámico.',
+      price: '28.00',
+      category: 'main'
+    },
+    {
+      id: 'd1',
+      name: 'Tiramisú de la Casa',
+      description: 'Tiramisú tradicional casero con bizcochos bañados en café espresso y crema de mascarpone.',
+      price: '8.50',
+      category: 'dessert'
+    }
+  ],
   th: [
     {
       id: 'p1',
