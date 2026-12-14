@@ -19,7 +19,8 @@ import { MENU_DATA_BY_LANG, MenuItem, Language } from './constants';
 const FLAG_INFO: Record<Language, { code: string; flag: string; label: string }> = {
   it: { code: 'IT', flag: 'https://flagcdn.com/w40/it.png', label: 'Switch to English' },
   en: { code: 'EN', flag: 'https://flagcdn.com/w40/gb.png', label: 'Cambiar a Español' },
-  es: { code: 'ES', flag: 'https://flagcdn.com/w40/es.png', label: 'เปลี่ยนเป็นภาษาไทย' },
+  es: { code: 'ES', flag: 'https://flagcdn.com/w40/es.png', label: 'Passer en Français' },
+  fr: { code: 'FR', flag: 'https://flagcdn.com/w40/fr.png', label: 'เปลี่ยนเป็นภาษาไทย' },
   th: { code: 'TH', flag: 'https://flagcdn.com/w40/th.png', label: "Passa all'Italiano" },
 };
 
@@ -173,6 +174,56 @@ const translations = {
     termsOfService: 'Términos del Servicio',
     cookiePolicy: 'Política de Cookies',
     rightsReserved: 'Todos los derechos reservados.',
+  },
+  fr: {
+    nav: [
+      { name: 'Accueil', href: '#home' },
+      { name: 'La Carte', href: '#menu' },
+      { name: 'Notre Histoire', href: '#about' },
+      { name: 'Contact', href: '#contact' },
+    ],
+    bookTable: 'Réserver une Table',
+    heroBadge: 'Depuis 1984',
+    heroTitleLine1: 'Âme Authentique',
+    heroTitleLine2: '& Saveurs Italiennes',
+    heroSubtitle:
+      'Vivez la véritable essence de l’Italie à chaque bouchée. Des pizzas au feu de bois aux pâtes artisanales, nous apportons le cœur de Naples à votre table.',
+    viewMenu: 'Découvrir la Carte',
+    findUs: 'Nous Trouver',
+    menuTitle: 'Notre Carte',
+    menuSubtitle:
+      'Ingrédients soigneusement sélectionnés, recettes traditionnelles et touche de créativité moderne.',
+    categories: {
+      pizza: 'Pizzeria',
+      pasta: 'Pâtes & Entrées',
+      main: 'Plats',
+      wine: 'Carte des Vins',
+    },
+    menuComingSoon: 'Section du menu bientôt disponible...',
+    aboutBadge: 'Notre Héritage',
+    aboutTitleLine1: 'Une Histoire de Passion',
+    aboutTitleLine2: '& Tradition',
+    aboutP1:
+      'Fondé au cœur de la ville, le Ristorante Da Michi est une référence de la cuisine italienne authentique depuis plus de trois décennies. Notre aventure a débuté avec un rêve simple : partager les recettes transmises de génération en génération dans notre famille.',
+    aboutP2:
+      'Nous croyons que la grande cuisine commence par de grands ingrédients. C’est pourquoi nous sélectionnons notre farine à Naples, nos tomates sur les pentes du Vésuve et notre huile d’olive vierge extra dans de petits moulins artisanaux de Toscane.',
+    aboutQuote:
+      '« Cuisiner est un acte d’amour, un cadeau, une façon de partager avec les autres les petits secrets qui mijotent sur le feu. »',
+    readFullStory: 'Lire Toute l’Histoire',
+    yearsExcellence: 'Ans d’Excellence',
+    visitUs: 'Venez Nous Voir',
+    locationLabel: 'Adresse',
+    locationValue1: 'Via Roma 123, 00184',
+    locationValue2: 'Rome, Italie',
+    reservationsLabel: 'Réservations',
+    hoursLabel: 'Horaires d’Ouverture',
+    hoursLine1: 'Lun - Sam : 12h00 - 15h00, 19h00 - 23h30',
+    hoursLine2: 'Dim : 12h00 - 23h00',
+    mapPlaceholder: 'Carte Interactive',
+    privacyPolicy: 'Politique de Confidentialité',
+    termsOfService: 'Conditions d’Utilisation',
+    cookiePolicy: 'Politique Cookies',
+    rightsReserved: 'Tous droits réservés.',
   },
   th: {
     nav: [
@@ -614,11 +665,11 @@ function getInitialLanguage(): Language {
   if (typeof window !== 'undefined') {
     const params = new URLSearchParams(window.location.search);
     const urlLang = params.get('lang')?.toLowerCase();
-    if (urlLang === 'it' || urlLang === 'en' || urlLang === 'es' || urlLang === 'th') {
+    if (urlLang === 'it' || urlLang === 'en' || urlLang === 'es' || urlLang === 'fr' || urlLang === 'th') {
       return urlLang as Language;
     }
     const saved = localStorage.getItem('michi_lang')?.toLowerCase();
-    if (saved === 'it' || saved === 'en' || saved === 'es' || saved === 'th') {
+    if (saved === 'it' || saved === 'en' || saved === 'es' || saved === 'fr' || saved === 'th') {
       return saved as Language;
     }
   }
@@ -629,7 +680,7 @@ export default function App() {
   const [lang, setLang] = useState<Language>(getInitialLanguage);
 
   const toggleLanguage = () => {
-    const order: Language[] = ['it', 'en', 'es', 'th'];
+    const order: Language[] = ['it', 'en', 'es', 'fr', 'th'];
     setLang((prev) => {
       const next = order[(order.indexOf(prev) + 1) % order.length];
       try {

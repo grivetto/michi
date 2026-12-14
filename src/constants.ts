@@ -1,4 +1,4 @@
-export type Language = 'it' | 'en' | 'es' | 'th';
+export type Language = 'it' | 'en' | 'es' | 'fr' | 'th';
 
 export interface MenuItem {
   id: string;
@@ -165,6 +165,59 @@ export const MENU_DATA_BY_LANG: Record<Language, MenuItem[]> = {
       id: 'd1',
       name: 'Tiramisú de la Casa',
       description: 'Tiramisú tradicional casero con bizcochos bañados en café espresso y crema de mascarpone.',
+      price: '8.50',
+      category: 'dessert'
+    }
+  ],
+  fr: [
+    {
+      id: 'p1',
+      name: 'Margherita Classique',
+      description: 'Tomate San Marzano, mozzarella di bufala, basilic frais, huile d’olive vierge extra.',
+      price: '14.00',
+      category: 'pizza',
+      tags: ['Végétarien', 'Populaire']
+    },
+    {
+      id: 'p2',
+      name: 'Diavola',
+      description: 'Sauce tomate, mozzarella, salami piquant, flocons de piment.',
+      price: '16.50',
+      category: 'pizza'
+    },
+    {
+      id: 'p3',
+      name: 'Tartufata',
+      description: 'Base blanche, mozzarella, crème de truffe, cèpes porcini et persil frais.',
+      price: '19.00',
+      category: 'pizza',
+      tags: ['Spécialité du Chef']
+    },
+    {
+      id: 'pa1',
+      name: 'Linguine aux Fruits de Mer',
+      description: 'Linguine fraîches aux moules, palourdes, crevettes et tomates cerises.',
+      price: '22.00',
+      category: 'pasta'
+    },
+    {
+      id: 'pa2',
+      name: 'Pappardelle au Sanglier',
+      description: 'Pappardelle maison avec ragù de sanglier mijoté à feu doux.',
+      price: '20.00',
+      category: 'pasta'
+    },
+    {
+      id: 'm1',
+      name: 'Tagliata de Bœuf',
+      description: 'Entrecôte de bœuf grillée tranchée, servie avec roquette, copeaux de parmesan et glaçage balsamique.',
+      price: '28.00',
+      category: 'main'
+    },
+    {
+      id: 'd1',
+      name: 'Tiramisù Maison',
+      description: 'Tiramisù traditionnel maison aux biscuits imbibés d’espresso et crème mascarpone.',
       price: '8.50',
       category: 'dessert'
     }
